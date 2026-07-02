@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheFliesWorld - Drone Technology</title>
+  
+  <!-- Google Fonts for better typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* ===== RESET & BASE STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f9fc;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER / NAVIGATION ===== */
+    header {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #f5a623;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #f5a623;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, #1a1a3e, #2d2b55);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #f5a623;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+
+    /* Hero image container */
+    .hero-image-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .hero-image-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      max-height: 400px;
+      object-fit: cover;
+      flex: 1 1 300px;
+    }
+
+    /* ===== SECTION SHARED STYLES ===== */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #1a1a2e;
+    }
+
+    h2 span {
+      color: #f5a623;
+    }
+
+    /* ===== VISION & MISSION ===== */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .vm-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 5px solid #f5a623;
+    }
+
+    .vm-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .vm-card h3 {
+      font-size: 1.8rem;
+      color: #302b63;
+      margin-bottom: 1rem;
+    }
+
+    .vm-card p {
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    /* ===== ABOUT ME / PROFILE SECTION ===== */
+    .profile-section {
+      background: white;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-section img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      border: 5px solid #f5a623;
+    }
+
+    .profile-text {
+      flex: 1;
+    }
+
+    .profile-text h3 {
+      font-size: 2rem;
+      color: #302b63;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-text p {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* ===== IMAGES GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      text-align: center;
+      background: white;
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .contact-item {
+      padding: 1rem;
+    }
+
+    .contact-item h4 {
+      font-size: 1.3rem;
+      color: #302b63;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-item p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .contact-item a {
+      color: #f5a623;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f0c29;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    footer p {
+      opacity: 0.8;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      nav a {
+        margin: 0 0.8rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .vm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 2rem 1rem;
+      }
+
+      .profile-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-image-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">She<span>Flies</span>World</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#vision-mission">Vision &amp; Mission</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO / HOME SECTION ===== -->
+  <section id="home" class="hero">
+    <h1>Welcome to <span>SheFliesWorld</span></h1>
+    <p>
+      Women in space — exploring the world through drones,
+      innovation, and fearless ambition.
+    </p>
+    
+    <!-- ===== YOUR IMAGES GO HERE ===== -->
+    <div class="hero-image-container">
+      <!-- 🟢 DRONE IMAGE - Replace "your-drone-image.jpg" with your actual filename -->
+      <img 
+        src="Images/drone-photo.jpeg" 
+        alt="T50 and Mavic 3M" 
+        onerror="this.src='https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=600&h=400&fit=crop'; this.alt='Drone placeholder'"
+      />
+      
+      <!-- 🟢 YOUR PROFILE IMAGE - Replace "your-profile-image.jpg" with your actual filename -->
+      <img 
+        src="Images/myself2.jpeg" 
+        alt="SheFliesWorld Founder" 
+        onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face'; this.alt='Profile placeholder'"
+      />
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ME SECTION ===== -->
+  <section id="about">
+    <h2>About <span>Me</span></h2>
+    <div class="profile-section">
+      <!-- Your profile image again (optional) -->
+      <img 
+        src="Images/founder.jpeg" 
+        alt="SheFliesWorld Founder" 
+        onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face'; this.alt='Profile placeholder'"
+      />
+      <div class="profile-text">
+        <h3>👋 Hi, I'm Agnes Opara</h3>
+        <p>
+          I'm the founder of <strong>SheFliesWorld</strong>, a passionate drone 
+          enthusiast and advocate for women in technology. My journey with drones 
+          started early this year. I witnessed firsthand how this technology is transforming different fields.
+          I quickly realized that drones are more than just flying machines,they are powerful tools for collecting accurate data, solving real-world problems, and driving innovation.
+          I am proud of myself for the milestones I have achieved in the drone industry, and I am committed to helping other women discover the endless possibilities that drones offer. Through <strong>SheFliesWorld</strong>, I aim to create a supportive community where women can learn, grow, and thrive in the world of drone technology.
+        </p>
+        <p style="margin-top: 1rem;">
+          🚁 <strong>My mission:</strong> To inspire and equip 1,000 women 
+          with drone skills by 2030.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION & MISSION ===== -->
+  <section id="vision-mission">
+    <h2>Our <span>Vision</span> &amp; <span>Mission</span></h2>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <h3>🚀 Vision</h3>
+        <p>
+          To create a world where every woman has the confidence and opportunity 
+          to explore the skies, break barriers, and lead in the drone and 
+          technology industries.
+        </p>
+      </div>
+      <div class="vm-card">
+        <h3>🎯 Mission</h3>
+        <p>
+          To empower women through drone education, hands-on training, and 
+          community building — providing the tools and support needed to turn 
+          passion into profession.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMAGE GALLERY ===== -->
+  <section id="gallery">
+    <h2>📸 <span>Gallery</span></h2>
+    <div class="gallery-grid">
+      <!-- 
+        🟢 Replace these with your own images
+        You can add more images from your Images folder
+      -->
+      <img 
+        src="Images/T50.jpeg" 
+        alt="Drone in action" 
+        onerror="this.src='https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&h=300&fit=crop'; this.alt='Drone placeholder'"
+      />
+      
+      <!-- If you have more images, add them like this: -->
+      <!-- <img src="Images/another-image.jpg" alt="Description" /> -->
+      <!-- <img src="Images/another-image2.jpg" alt="Description" /> -->
+      
+      <!-- Placeholder images (remove these once you have your own) -->
+      <img 
+        src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=400&h=300&fit=crop" 
+        alt="Woman flying drone" 
+      />
+      <img 
+        src="https://images.unsplash.com/photo-1524143986875-3b098d78b363?w=400&h=300&fit=crop" 
+        alt="Drone aerial view" 
+      />
+      <img 
+        src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400&h=300&fit=crop" 
+        alt="Drone technology" 
+      />
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <h2>📬 <span>Contact</span> Us</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <h4>📧 Email</h4>
+        <p><a href="mailto:agnesopara78@gmail.com">agnesopara78@gmail.com</a></p>
+      </div>
+      <div class="contact-item">
+        <h4>📞 Phone</h4>
+        <p><a href="tel:+254715103689">+254 715 103 689</a></p>
+      </div>
+      <div class="contact-item">
+        <h4>📍 Location</h4>
+        <p>Nairobi, Kenya</p>
+      </div>
+      <div class="contact-item">
+        <h4>🌐 Social</h4>
+        <p>
+          <a href="#">agnesopara_</a> · <a href="#">agheeopara</a> · <a href="#">aghee_opara</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 SheFliesWorld. All rights reserved. ✨ Empowering women to fly.</p>
+  </footer>
+
+</body>
+</html>
